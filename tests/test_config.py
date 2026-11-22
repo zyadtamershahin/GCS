@@ -1,4 +1,5 @@
-import pytest
+﻿import pytest
+
 from rov_gcs.core.config import load_config
 
 
@@ -17,5 +18,5 @@ def test_missing_file_raises(tmp_path):
 def test_empty_file_raises(tmp_path):
     f = tmp_path / "empty.yaml"
     f.write_text("", encoding="utf-8")
-    with pytest.raises(ValueError):
+    with pytest.raises(TypeError):
         load_config(f)

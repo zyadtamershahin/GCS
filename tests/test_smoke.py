@@ -1,2 +1,5 @@
-﻿def test_import():
-    import rov_gcs
+import importlib
+
+
+def test_import():
+    assert importlib.import_module("rov_gcs") is not None

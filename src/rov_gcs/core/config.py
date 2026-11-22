@@ -1,4 +1,5 @@
-from pathlib import Path
+﻿from pathlib import Path
+
 import yaml
 
 
@@ -9,5 +10,5 @@ def load_config(path="config/settings.yaml"):
     with path.open(encoding="utf-8") as f:
         data = yaml.safe_load(f)
     if not isinstance(data, dict):
-        raise ValueError(f"Config file {path} is empty or not a mapping")
+        raise TypeError(f"Config file {path} is empty or not a mapping")
     return data

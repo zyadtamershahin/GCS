@@ -1,0 +1,15 @@
+name: default
+match: []            # no controller name matches, so this is the fallback
+axes:
+  0: {name: yaw}
+  1: {name: surge, invert: true}
+  3: {name: heave, invert: true}
+buttons:
+  0: gripper_close
+  1: gripper_open
+keyboard:
+  w: {axis: surge, value: 1.0}
+  s: {axis: surge, value: -1.0}
+  a: {axis: yaw, value: -1.0}
+  d: {axis: yaw, value: 1.0}
+  space: lights_toggle

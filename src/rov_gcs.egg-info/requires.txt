@@ -1,0 +1,7 @@
+pygame
+pyyaml
+pynput
+
+[dev]
+pytest
+ruff

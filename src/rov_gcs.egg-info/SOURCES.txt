@@ -1,0 +1,6 @@
+pyproject.toml
+src/rov_gcs.egg-info/PKG-INFO
+src/rov_gcs.egg-info/SOURCES.txt
+src/rov_gcs.egg-info/dependency_links.txt
+src/rov_gcs.egg-info/requires.txt
+src/rov_gcs.egg-info/top_level.txt

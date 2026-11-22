@@ -1,0 +1,17 @@
+logging:
+  level: INFO
+  file: gcs.log
+
+input:
+  sample_rate_hz: 50
+  default_deadzone: 0.10
+  profiles_dir: config/profiles
+  default_profile: default
+
+network:
+  mnflty_ip: 192.168.2.2
+  mnflty_port: 5000
+
+mavlink:
+  device: COM3
+  baud: 115200

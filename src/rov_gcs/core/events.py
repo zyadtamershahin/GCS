@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 @dataclass(frozen=True)
@@ -8,6 +9,7 @@ class InputState:
     axes: dict
     buttons: dict
     timestamp: float
+    hats: dict = field(default_factory=dict)  
 
 
 @dataclass(frozen=True)

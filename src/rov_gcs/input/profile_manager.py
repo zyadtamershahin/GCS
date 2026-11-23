@@ -104,6 +104,12 @@ class ProfileManager:
         self._switch(profile)
         return profile
 
+    def select_default(self) -> Profile:
+        with self._lock:
+            profile = self._profiles[self._default_name]
+        self._switch(profile)
+        return profile
+
     def select_for_controller(self, controller_name: str) -> Profile:
         """Auto-load the profile for a recognised controller, else the default."""
         with self._lock:

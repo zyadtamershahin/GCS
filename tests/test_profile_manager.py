@@ -112,3 +112,4 @@ def test_new_file_is_picked_up(setup):
     write(folder, "extra")
     assert mgr.check_for_changes() is True
     assert "extra" in mgr.names()
+    

@@ -59,6 +59,27 @@ class Profile:
             keys=keys,
         )
 
+    def to_dict(self) -> dict:
+        """Plain-data form of this profile, suitable for writing to YAML."""
+        keyboard = {}
+        for key, (kind, name, value) in self.keys.items():
+            keyboard[key] = name if kind == "button" else {"axis": name, "value": value}
+        return {
+            "name": self.name,
+            "match": list(self.match),
+            "axes": {
+                idx: {
+                    "name": m.name,
+                    "scale": m.scale,
+                    "invert": m.invert,
+                    "deadzone": m.deadzone,
+                }
+                for idx, m in self.axes.items()
+            },
+            "buttons": dict(self.buttons),
+            "keyboard": keyboard,
+        }
+
     def matches(self, controller_name: str) -> bool:
         lowered = controller_name.lower()
         return any(m.lower() in lowered for m in self.match)

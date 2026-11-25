@@ -41,6 +41,10 @@ class ProfileManager:
         with self._lock:
             return sorted(self._profiles)
 
+    def get(self, name: str) -> Profile:
+        with self._lock:
+            return self._profiles[name]  # KeyError if unknown
+
     def _scan_mtimes(self) -> dict:
         mtimes = {}
         for path in self._dir.glob("*.yaml"):

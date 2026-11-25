@@ -1,17 +1,18 @@
-logging:
-  level: INFO
-  file: gcs.log
-
-input:
-  sample_rate_hz: 50
-  default_deadzone: 0.10
-  profiles_dir: config/profiles
-  default_profile: default
-
-network:
-  mnflty_ip: 192.168.2.2
-  mnflty_port: 5000
-
 mavlink:
-  device: COM3
-  baud: 115200
+  connection: "udpin:0.0.0.0:14550"   # GCS listens; MAVProxy is told to send here
+  send_rate_hz: 20
+  gain: 0.5               # max thrust fraction, keep low while testing
+  heartbeat_timeout_s: 3.0
+  input_timeout_s: 0.5
+  command_timeout_s: 2.0
+  command_retries: 3
+
+admin:
+  host: 192.168.2.2       # bottomside address (client connects here)
+  bind_host: 0.0.0.0      # server listens on this
+  port: 5100              # separate from payload/MAVLink ports
+  token: change-me
+  timeout_s: 5.0
+  services:               # whitelist: name -> systemd unit
+    bridge: mavproxy.service
+    camera: camera-streamer.service

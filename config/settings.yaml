@@ -8,11 +8,12 @@ mavlink:
   command_retries: 3
 
 admin:
-  host: 192.168.2.2       # bottomside address (client connects here)
-  bind_host: 0.0.0.0      # server listens on this
-  port: 5100              # separate from payload/MAVLink ports
-  token: change-me
+  host: 192.168.2.2       # GCS side: where the server is
+  bind_host: 0.0.0.0      # server side: what it listens on
+  port: 5100              # separate from MAVLink and video ports
+  token: change-me        # placeholder; set the real one with ROV_ADMIN_TOKEN
   timeout_s: 5.0
-  services:               # whitelist: name -> systemd unit
+  sudo: false             # server side: prefix systemctl with "sudo -n"
+  services:               # whitelist: logical name -> systemd unit
     bridge: mavproxy.service
     camera: camera-streamer.service

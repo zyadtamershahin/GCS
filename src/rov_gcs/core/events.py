@@ -1,3 +1,4 @@
+from dataclasses import dataclass
 @dataclass(frozen=True)
 class LinkStatus:
     """Heartbeat link to the flight controller went up or down (R20)."""
@@ -53,3 +54,20 @@ class Alert:
     source: str
     message: str
     active: bool = True
+
+    @dataclass(frozen=True)
+class AdminRequest:
+    """Ask the bottomside admin server to do something (R34)."""
+
+    command: str  # "status" | "restart_service" | "power_off" | "reboot"
+    service: str | None = None
+    confirm: bool = False  # must be True for power_off and reboot
+
+
+@dataclass(frozen=True)
+class AdminResult:
+    command: str
+    ok: bool
+    message: str
+    data: dict = field(default_factory=dict)
+    service: str | None = None

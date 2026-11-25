@@ -2,6 +2,9 @@ import argparse
 import logging
 import queue
 import time
+from rov_gcs.admin.client import AdminClient
+from rov_gcs.admin.protocol import resolve_token
+from rov_gcs.admin.service import AdminService
 
 from rov_gcs.core.config import load_config
 from rov_gcs.core.event_bus import EventBus
@@ -78,11 +81,19 @@ def main(argv=None):
             "Command %s: %s (%s)", e.command, "OK" if e.ok else "FAILED", e.detail
         ),
         bus.subscribe(Alert): on_alert,
+                bus.subscribe(AdminResult): lambda e: log.info(
+            "Admin %s: %s (%s)", e.command, "OK" if e.ok else "FAILED", e.message
+        ),
     }
 
     services = [InputSampler(bus, cfg, GamepadReader(), KeyboardReader(), profiles)]
     if not args.no_mavlink:
         services.append(MavlinkService(bus, cfg, PymavlinkLink(cfg["mavlink"]["connection"])))
+        admin = cfg["admin"]
+    admin_client = AdminClient(
+        admin["host"], int(admin["port"]), resolve_token(admin), float(admin["timeout_s"])
+    )
+    services.append(AdminService(bus, admin_client))
     for service in services:
         service.start()
     log.info("Running. Press Ctrl+C to quit.")

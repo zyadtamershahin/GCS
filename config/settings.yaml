@@ -17,3 +17,19 @@ admin:
   services:               # whitelist: logical name -> systemd unit
     bridge: mavproxy.service
     camera: camera-streamer.service
+
+    mnflty:
+  # GCS client side
+  host: 192.168.2.2
+  port: 5000
+  connect_timeout_s: 3.0
+  reply_timeout_s: 1.0
+  heartbeat_s: 0.5
+  backoff_initial_s: 0.5
+  backoff_max_s: 8.0
+  # bridge side (bottomside computer)
+  bind_host: 0.0.0.0
+  serial_port: COM5        # on a Raspberry Pi: /dev/ttyUSB0 or /dev/ttyACM0
+  baud: 115200
+  serial_retry_s: 2.0
+  log_file: mnflty_traffic.log

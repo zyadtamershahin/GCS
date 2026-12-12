@@ -7,11 +7,13 @@ from rov_gcs.admin.protocol import resolve_token
 from rov_gcs.admin.service import AdminService
 from rov_gcs.mnflty.client import MnfltyClient
 from rov_gcs.mnflty.transport import TcpTransport
+from rov_gcs.video.viewer import create_viewer_services
 
 from rov_gcs.core.config import load_config
 from rov_gcs.core.event_bus import EventBus
 from rov_gcs.core.events import (
     Alert,
+    CameraStatus,
     CommandResult,
     DeviceStatus,
     LinkStatus,
@@ -54,6 +56,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="ROV ground control station")
     parser.add_argument("--no-mnflty", action="store_true", help="do not connect to the bridge")
     parser.add_argument("--no-mavlink", action="store_true", help="run input only (Phase 1)")
+    parser.add_argument("--no-video", action="store_true", help="do not receive camera streams")
     args = parser.parse_args(argv)
 
     cfg = load_config(args.config)
@@ -94,6 +97,9 @@ def main(argv=None):
         bus.subscribe(PayloadResult): lambda e: log.info(
             "Payload %s action %s: %s (%s)", e.payload, e.action, "OK" if e.ok else "FAILED", e.detail
         ),
+                bus.subscribe(CameraStatus): lambda e: log.warning(
+            "Camera %d: %s", e.camera, "ONLINE" if e.online else "OFFLINE"
+        ),
     }
 
     services = [InputSampler(bus, cfg, GamepadReader(), KeyboardReader(), profiles)]
@@ -110,7 +116,8 @@ def main(argv=None):
     for service in services:
         service.start()
     log.info("Running. Press Ctrl+C to quit.")
-
+    if not args.no_video:
+        services.extend(create_viewer_services(bus, cfg))
     last_print = 0.0
     try:
         while True:

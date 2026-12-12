@@ -123,3 +123,25 @@ class MnfltyStatus:
     state: str  # "disconnected" | "connecting" | "connected" | "no_device"
     detail: str = ""
     timestamp: float = 0.0
+# --------------------------------------------------------------------------- #
+# Phase 3: video
+# --------------------------------------------------------------------------- #
+@dataclass(frozen=True, eq=False)
+class VideoFrame:
+    """A decoded camera picture (R30). image is a BGR numpy array."""
+
+    camera: int
+    image: object
+    timestamp: float  # when it was published (wall clock)
+    capture_ts: float  # when the camera captured it (streamer's wall clock)
+    fps: float
+    latency_ms: float | None  # approximate: delay above the best seen recently
+
+
+@dataclass(frozen=True)
+class CameraStatus:
+    """A camera went online or offline (R32)."""
+
+    camera: int
+    online: bool
+    timestamp: float = 0.0

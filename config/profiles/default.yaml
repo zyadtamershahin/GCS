@@ -23,3 +23,9 @@ keyboard:
   "1": mode_manual
   "2": mode_stabilize
   "3": mode_depth_hold
+  z: gripper_a_open
+  x: gripper_a_close
+  c: gripper_b_open
+  v: gripper_b_close
+  t: pump_a
+  y: pump_b

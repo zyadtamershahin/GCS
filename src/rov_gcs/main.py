@@ -5,6 +5,8 @@ import time
 from rov_gcs.admin.client import AdminClient
 from rov_gcs.admin.protocol import resolve_token
 from rov_gcs.admin.service import AdminService
+from rov_gcs.mnflty.client import MnfltyClient
+from rov_gcs.mnflty.transport import TcpTransport
 
 from rov_gcs.core.config import load_config
 from rov_gcs.core.event_bus import EventBus
@@ -13,6 +15,8 @@ from rov_gcs.core.events import (
     CommandResult,
     DeviceStatus,
     LinkStatus,
+    MnfltyStatus,
+    PayloadResult,
     ProfileChanged,
     Telemetry,
     VehicleState,
@@ -48,7 +52,7 @@ def on_alert(e: Alert) -> None:
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="ROV ground control station")
-    parser.add_argument("--config", default="config/settings.yaml")
+    parser.add_argument("--no-mnflty", action="store_true", help="do not connect to the bridge")
     parser.add_argument("--no-mavlink", action="store_true", help="run input only (Phase 1)")
     args = parser.parse_args(argv)
 
@@ -84,6 +88,12 @@ def main(argv=None):
                 bus.subscribe(AdminResult): lambda e: log.info(
             "Admin %s: %s (%s)", e.command, "OK" if e.ok else "FAILED", e.message
         ),
+                bus.subscribe(MnfltyStatus): lambda e: log.warning(
+            "MNFLTY link: %s (%s)", e.state.upper(), e.detail
+        ),
+        bus.subscribe(PayloadResult): lambda e: log.info(
+            "Payload %s action %s: %s (%s)", e.payload, e.action, "OK" if e.ok else "FAILED", e.detail
+        ),
     }
 
     services = [InputSampler(bus, cfg, GamepadReader(), KeyboardReader(), profiles)]
@@ -94,6 +104,9 @@ def main(argv=None):
         admin["host"], int(admin["port"]), resolve_token(admin), float(admin["timeout_s"])
     )
     services.append(AdminService(bus, admin_client))
+    if not args.no_mnflty:
+        m = cfg["mnflty"]
+        services.append(MnfltyClient(bus, cfg, TcpTransport(m["host"], int(m["port"]))))
     for service in services:
         service.start()
     log.info("Running. Press Ctrl+C to quit.")

@@ -120,6 +120,6 @@ class PayloadResult:
 class MnfltyStatus:
     """State of the link to the MNFLTY bridge."""
 
-    state: str  # "disconnected" | "connecting" | "connected"
+    state: str  # "disconnected" | "connecting" | "connected" | "no_device"
     detail: str = ""
     timestamp: float = 0.0

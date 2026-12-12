@@ -173,3 +173,10 @@ class FrameDecoder:
     def _skip_one_byte(self) -> None:
         del self._buf[0]
         self.dropped_bytes += 1
+
+
+class ErrorCode(IntEnum):
+    BAD_CRC = 1
+    BAD_LENGTH = 2
+    UNKNOWN_TYPE = 3
+    NO_DEVICE = 4  # sent by the bridge only (serial down or no answer), never by the Arduino

@@ -23,7 +23,8 @@ admin:
   host: 192.168.2.2
   port: 5000
   connect_timeout_s: 3.0
-  reply_timeout_s: 1.0
+  reply_timeout_s: 2.0       # keep this above the bridge's device_timeout_s (1.5)
+
   heartbeat_s: 0.5
   backoff_initial_s: 0.5
   backoff_max_s: 8.0
@@ -33,3 +34,10 @@ admin:
   baud: 115200
   serial_retry_s: 2.0
   log_file: mnflty_traffic.log
+  
+
+  serial_settle_s: 2.0     # most Arduinos reset when the port opens; wait before sending
+  device_timeout_s: 1.5    # give up waiting for the Arduino's answer after this long
+  client_idle_s: 10.0      # drop a network client that sends nothing for this long
+reply_timeout_s: 2.0       # keep this above the bridge's device_timeout_s (1.5)
+heartbeat_miss_limit: 3    # unanswered heartbeats in a row before the link is dropped
